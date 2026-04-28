@@ -12,7 +12,7 @@ router.route("/signup")
 .post(wrapAsync(userController.signup));
 
 router.route("/login")
-.get(wrapAsync(userController.renderLoginform))
+.get(userController.renderLoginform)
 .post(saveRedirectUrl,passport.authenticate("local",{failureRedirect:'/login',failureFlash:true}),userController.login);
 
 

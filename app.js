@@ -101,6 +101,9 @@ app.use((req,res,next)=>{
 //     let registeredUser=await User.register(fakeUser,"helloworld");//register(user,password,callback) is a convenience method to  register a new user instance with a given password.Checks if username is unique
 //     res.send(registeredUser);
 // });
+app.get("/",(req,res)=>{
+    res.redirect("/listings");
+});
 app.use("/listings",listingRouter);
 app.use("/listings/:id/reviews",reviewRouter);
 app.use("/",userRouter);
